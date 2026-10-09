@@ -2,10 +2,10 @@
 
 namespace Mouseketeers\Messages;
 
+use SilverStripe\Forms\Validation\RequiredFieldsValidator;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldList;
-use SilverStripe\Forms\RequiredFields;
 use SilverStripe\View\SSViewer;
 use SilverStripe\Subsites\Model\Subsite;
 use SilverStripe\Subsites\State\SubsiteState;
@@ -21,7 +21,7 @@ class MessageSubsitesExtension extends Extension
         'SubsiteID' => 0,
     ];
 
-    public function populateDefaults()
+    public function onAfterPopulateDefaults()
     {
         if (!$this->getOwner()->SubsiteID) {
             $this->getOwner()->SubsiteID = (int) SubsiteState::singleton()->getSubsiteId();
@@ -36,7 +36,7 @@ class MessageSubsitesExtension extends Extension
         $fields['Subsite.Title'] = 'Site';
     }
 
-    public function updateCMSValidator(RequiredFields $requiredFields)
+    public function updateCMSValidator(RequiredFieldsValidator $requiredFields)
     {
         $requiredFields->addRequiredField('SubsiteID');
     }

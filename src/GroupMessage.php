@@ -2,6 +2,8 @@
 
 namespace Mouseketeers\Messages;
 
+use SilverStripe\Forms\Validation\RequiredFieldsValidator;
+use SilverStripe\Model\ArrayData;
 use SilverStripe\Subsites\Model\Subsite;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Security\Group;
@@ -11,14 +13,12 @@ use SilverStripe\Forms\CheckboxSetField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\ListboxField;
 use SilverStripe\Forms\TextField;
-use SilverStripe\Forms\RequiredFields;
 use Mouseketeers\Messages\Service\MessageDispatcher;
 use SilverStripe\Forms\GridField\GridFieldAddExistingAutocompleter;
 use SilverStripe\Forms\GridField\GridFieldAddNewButton;
 use SilverStripe\Forms\GridField\GridFieldDeleteAction;
 use SilverStripe\View\SSViewer;
 use SilverStripe\View\Parsers\ShortcodeParser;
-use SilverStripe\View\ArrayData;
 use SilverStripe\Core\Injector\Injector;
 use Symbiote\QueuedJobs\Services\QueuedJobService;
 
@@ -71,7 +71,7 @@ class GroupMessage extends DataObject
 		// Build our fields before extensions run, so updateCMSFields() (e.g. the
 		// subsites extension) sees the Recipients listbox rather than the
 		// scaffolded Groups tab, which we remove.
-		$this->beforeUpdateCMSFields(function (FieldList $fields) {
+		$this->beforeUpdateCMSFields(function (FieldList $fields): void {
 			$fields->removeByName('Groups');
 			$fields->removeByName('IsSent');
 			$fields->removeByName('Label');
@@ -137,7 +137,7 @@ class GroupMessage extends DataObject
 	}
 	public function getCMSValidator()
 	{
-		$requiredFields = RequiredFields::create(
+		$requiredFields = RequiredFieldsValidator::create(
 			[
 				'Title',
 				'Body',

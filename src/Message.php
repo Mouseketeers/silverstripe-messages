@@ -2,13 +2,13 @@
 
 namespace Mouseketeers\Messages;
 
+use SilverStripe\Forms\Validation\RequiredFieldsValidator;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Security\Member;
 use SilverStripe\Subsites\Model\Subsite;
 use SilverStripe\Forms\CheckboxSetField;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\ReadonlyField;
-use SilverStripe\Forms\RequiredFields;
 use SilverStripe\ORM\FieldType\DBDatetime;
 use SilverStripe\Assets\File;
 use SilverStripe\Assets\Image;
@@ -192,7 +192,7 @@ class Message extends DataObject
 
 	public function getCMSValidator()
 	{
-		$requiredFields = RequiredFields::create([
+		$requiredFields = RequiredFieldsValidator::create([
 			'Title',
 			'Body',
 		]);

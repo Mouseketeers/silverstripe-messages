@@ -2,6 +2,9 @@
 
 namespace Mouseketeers\Messages\Task;
 
+use Symfony\Component\Console\Input\InputInterface;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
 use Mouseketeers\Messages\GroupMessage;
 use Mouseketeers\Messages\Message;
 use SilverStripe\Dev\BuildTask;
@@ -15,14 +18,14 @@ use SilverStripe\Dev\BuildTask;
  */
 class MigrateMessageChannelsTask extends BuildTask
 {
-    private static $segment = 'MigrateMessageChannelsTask';
+    protected static string $commandName = 'MigrateMessageChannelsTask';
 
-    protected $title = 'Migrate Message Channels';
+    protected string $title = 'Migrate Message Channels';
 
-    protected $description = 'Populates the Channels field from the legacy SendEmail '
+    protected static string $description = 'Populates the Channels field from the legacy SendEmail '
         . 'and SendPushNotification boolean fields on Message and GroupMessage records.';
 
-    public function run($request)
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         $messageCount = 0;
         foreach (Message::get() as $message) {
@@ -40,7 +43,6 @@ class MigrateMessageChannelsTask extends BuildTask
             $message->write();
             $messageCount++;
         }
-
         $groupCount = 0;
         foreach (GroupMessage::get() as $groupMessage) {
             if (!empty($groupMessage->Channels)) {
@@ -57,7 +59,7 @@ class MigrateMessageChannelsTask extends BuildTask
             $groupMessage->write();
             $groupCount++;
         }
-
         echo "Migrated {$messageCount} Message records and {$groupCount} GroupMessage records.\n";
+        return Command::SUCCESS;
     }
 }
